@@ -1,4 +1,7 @@
-export type Mail = { to: string; subject: string; html: string };
+import nodemailer from "nodemailer";
+
+export type Mail = { to: string; subject: string; html: string; text?: string };
+
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const paragraphs = (value: string) => value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => `<p>${escapeHtml(line)}</p>`).join("");
 
@@ -10,18 +13,72 @@ export const templates = {
   unsubscribe: () => ({ subject: "You’re unsubscribed from SCENDEY updates", html: "<p>Your email preferences have been updated. You will not receive campaign updates.</p>" })
 };
 
+const smtpConfig = () => ({
+  host: process.env.RESEND_SMTP_HOST?.trim(),
+  port: Number(process.env.RESEND_SMTP_PORT || 587),
+  username: process.env.RESEND_SMTP_USERNAME?.trim(),
+  password: process.env.RESEND_SMTP_PASSWORD,
+});
+
+export function isEmailConfigured() {
+  const { host, port, username, password } = smtpConfig();
+  return Boolean(host && Number.isInteger(port) && port > 0 && username && password && process.env.EMAIL_FROM?.trim());
+}
+
+function createTransporter() {
+  const { host, port, username, password } = smtpConfig();
+  if (!host || !username || !password || !Number.isInteger(port) || port <= 0) {
+    throw new Error("SMTP email delivery is not configured.");
+  }
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    requireTLS: port !== 465,
+    auth: { user: username, pass: password },
+  });
+}
+
+export async function verifyEmailConnection() {
+  if (!isEmailConfigured()) return false;
+  try {
+    await createTransporter().verify();
+    console.info("Resend SMTP connection successful.");
+    return true;
+  } catch (error) {
+    console.error("Resend SMTP connection failed:", error instanceof Error ? error.message : "Unknown SMTP error");
+    return false;
+  }
+}
+
 export async function sendMail(mail: Mail) {
-  // Resend is the default provider. EMAIL_API_URL remains configurable for
-  // deployments that intentionally use another Resend-compatible endpoint.
-  const endpoint = process.env.EMAIL_API_URL?.trim() || "https://api.resend.com/emails";
-  const apiKey = process.env.EMAIL_API_KEY;
-  if (!apiKey || !process.env.EMAIL_FROM) {
+  if (!isEmailConfigured()) {
     if (process.env.NODE_ENV !== "production") console.info(`[SCENDEY mail preview] ${mail.subject} to ${mail.to}\n${mail.html}`);
     return { sent: false, reason: "Email delivery is not configured." };
   }
   try {
-    const response = await fetch(endpoint, { method: "POST", headers: { authorization: `Bearer ${apiKey}`, "content-type": "application/json" }, body: JSON.stringify({ from: process.env.EMAIL_FROM, ...mail }), signal: AbortSignal.timeout(8000) });
-    if (!response.ok) return { sent: false, reason: "Email provider rejected the message." };
-    return { sent: true };
-  } catch { return { sent: false, reason: "Email provider could not be reached." }; }
+    const info = await createTransporter().sendMail({
+      from: process.env.EMAIL_FROM,
+      to: mail.to,
+      subject: mail.subject,
+      html: mail.html,
+      ...(mail.text ? { text: mail.text } : {}),
+    });
+    console.info("Email sent:", info.messageId);
+    return { sent: true as const, messageId: info.messageId };
+  } catch (error) {
+    console.error("Email sending failed:", error instanceof Error ? error.message : "Unknown SMTP error");
+    return { sent: false, reason: "Email provider could not send the message." };
+  }
+}
+
+export function sendWaitlistConfirmation({ email, brandName, verificationLink }: { email: string; brandName: string; verificationLink: string }) {
+  const safeBrandName = escapeHtml(brandName);
+  const safeVerificationLink = escapeHtml(verificationLink);
+  return sendMail({
+    to: email,
+    subject: "You're on the Scendey waitlist!",
+    text: `Hi ${brandName}, we received your Scendey waitlist registration. Confirm your email to complete signup: ${verificationLink}`,
+    html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:30px;color:#222"><h1>Welcome to Scendey!</h1><p>Hi ${safeBrandName},</p><p>Thank you for joining the Scendey waitlist. We're excited to have your brand with us.</p><p>Confirm your email to complete your signup. We'll keep you updated as we prepare for launch.</p><p><a href="${safeVerificationLink}">Confirm your email</a></p><p>Stay tuned!</p><strong>The Scendey Team</strong></div>`,
+  });
 }

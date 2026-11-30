@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { digest, rateLimit, token } from "@/lib/security";
-import { sendMail, templates } from "@/lib/email";
+import { sendMail, sendWaitlistConfirmation, templates } from "@/lib/email";
 import { notifyFormspree } from "@/lib/formspree";
 import { signupSchema } from "@/lib/validation";
 
@@ -37,7 +37,9 @@ export async function POST(request: Request) {
     await db.analyticsEvent.create({ data: { name: "signup_submitted", role: data.role, source: data.source, entryId: entry.id } });
     const link = `${process.env.APP_URL ?? new URL(request.url).origin}/confirm/${raw}`;
     const [delivery, notification] = await Promise.all([
-      sendMail({ to: data.email, ...templates.verification(link) }),
+      data.role === "BRAND"
+        ? sendWaitlistConfirmation({ email: data.email, brandName: data.brandName, verificationLink: link })
+        : sendMail({ to: data.email, ...templates.verification(link) }),
       notifyFormspree({ email: data.email, name: data.role === "BRAND" ? data.brandName : data.name ?? "", role: data.role, category: data.role === "BRAND" ? data.category : "", signupId: entry.id, type: "waitlist_signup" })
     ]);
     if (!notification.sent && process.env.FORMSPREE_FORM_ID) console.warn(`[SCENDEY] Formspree waitlist notification failed: ${notification.reason}`);
