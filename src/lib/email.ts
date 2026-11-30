@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-export type Mail = { to: string; subject: string; html: string; text?: string };
+export type Mail = { to: string; subject: string; html: string; text?: string; from?: string };
 
 const escapeHtml = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const paragraphs = (value: string) => value.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => `<p>${escapeHtml(line)}</p>`).join("");
@@ -58,7 +58,7 @@ export async function sendMail(mail: Mail) {
   }
   try {
     const info = await createTransporter().sendMail({
-      from: process.env.EMAIL_FROM,
+      from: mail.from ?? process.env.EMAIL_FROM,
       to: mail.to,
       subject: mail.subject,
       html: mail.html,
@@ -76,6 +76,7 @@ export function sendWaitlistConfirmation({ email, brandName, verificationLink }:
   const safeBrandName = escapeHtml(brandName);
   const safeVerificationLink = escapeHtml(verificationLink);
   return sendMail({
+    from: '"Scendey Onboarding" <onboarding@resend.dev>',
     to: email,
     subject: "You're on the Scendey waitlist!",
     text: `Hi ${brandName}, we received your Scendey waitlist registration. Confirm your email to complete signup: ${verificationLink}`,
