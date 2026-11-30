@@ -76,7 +76,6 @@ export function sendWaitlistConfirmation({ email, brandName, verificationLink }:
   const safeBrandName = escapeHtml(brandName);
   const safeVerificationLink = escapeHtml(verificationLink);
   return sendMail({
-    from: '"Scendey Onboarding" <onboarding@resend.dev>',
     to: email,
     subject: "You're on the Scendey waitlist!",
     text: `Hi ${brandName}, we received your Scendey waitlist registration. Confirm your email to complete signup: ${verificationLink}`,
