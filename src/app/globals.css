@@ -30,3 +30,11 @@
 .page-hero>.container{position:relative;z-index:1}
 .page-hero h1,.page-hero p{max-width:min(760px,64%)}
 @media(max-width:680px){.page-hero:after{right:-18%;width:78%;height:52%;opacity:.2}.page-hero h1,.page-hero p{max-width:100%}}
+
+
+/* Dedicated product imagery for the storefront preview cards. */
+.mini-photo{position:relative;height:122px;margin-bottom:8px;overflow:hidden;background:#e8e2dc;isolation:isolate}
+.mini-product-image{object-fit:cover;object-position:center 48%;transition:transform .45s cubic-bezier(.2,.75,.25,1)}
+.mini-product:hover .mini-product-image{transform:scale(1.045)}
+.mini-product strong{display:block;margin-bottom:1px}
+@media(max-width:680px){.mini-photo{height:92px;margin-bottom:7px}}
