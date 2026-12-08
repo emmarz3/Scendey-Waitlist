@@ -44,7 +44,26 @@ export function StorePreview() {
           <div className="banner-copy"><span>Made in Lagos</span><strong>Clothes for<br/>your own rhythm.</strong><a>Explore the collection</a></div>
           <div className="orbit-objects" aria-hidden="true"><span className="floating-orbit orbit-silver"/><span className="floating-orbit orbit-red"/><span className="floating-orbit orbit-glass"/></div>
         </div>
-        <div className="preview-products"><div className="mini-product"><div className="mini-photo"/><strong>Sunday shirt</strong>₦28,000</div><div className="mini-product"><div className="mini-photo b"/><strong>Everyday tote</strong>₦16,500</div><div className="mini-product"><div className="mini-photo c"/><strong>Soft structure</strong>₦32,000</div></div>
+        <div className="preview-products">
+          <div className="mini-product">
+            <div className="mini-photo">
+              <Image src="/images/sunday-shirt.webp" alt="Folded burgundy shirt with a charcoal collar and cuffs" fill sizes="(max-width: 680px) 33vw, 18vw" className="mini-product-image" />
+            </div>
+            <strong>Sunday shirt</strong>₦28,000
+          </div>
+          <div className="mini-product">
+            <div className="mini-photo">
+              <Image src="/images/everyday-tote.webp" alt="Minimal black leather everyday tote bag" fill sizes="(max-width: 680px) 33vw, 18vw" className="mini-product-image" />
+            </div>
+            <strong>Everyday tote</strong>₦16,500
+          </div>
+          <div className="mini-product">
+            <div className="mini-photo">
+              <Image src="/images/soft-structure.webp" alt="Soft taupe structured leather handbag" fill sizes="(max-width: 680px) 33vw, 18vw" className="mini-product-image" />
+            </div>
+            <strong>Soft structure</strong>₦32,000
+          </div>
+        </div>
       </div>
     </div>
     <span className="preview-depth-note" aria-hidden="true">A store with its own point of view</span>
