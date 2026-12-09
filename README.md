@@ -25,7 +25,7 @@ When email is unconfigured, signup still saves a pending record but does not cla
 
 Public campaign pages: `/`, `/brands`, `/shoppers`, `/how-it-works`, `/faq`, `/contact`, `/privacy`, `/terms`.
 
-Signup lifecycle: `/join?type=brand|shopper`, `/join/success`, `/confirm/[token]`, `/invite/[code]`, `/my-status`, `/unsubscribe/[token]`.
+Signup lifecycle: `/join?type=brand|shopper`, `/join/success`, `/confirm/[token]`, `/invite/[code]`, `/my-status`, `/unsubscribe/[token]`. Each saved entry receives a permanent sequential `queueNumber`; the admin register and the entry owner’s private status page display it. The number is a reference ID, not a promise of priority or access.
 
 Admin: `/admin/sign-in`, `/admin`, `/admin/entries`, `/admin/entries/[id]`, `/admin/segments`, `/admin/invitations`, `/admin/campaigns`, `/admin/referrals`, `/admin/analytics`, `/admin/settings`, `/admin/audit`.
 
