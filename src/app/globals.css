@@ -38,3 +38,23 @@
 .mini-product:hover .mini-product-image{transform:scale(1.045)}
 .mini-product strong{display:block;margin-bottom:1px}
 @media(max-width:680px){.mini-photo{height:92px;margin-bottom:7px}}
+
+
+/* Numbered waitlist register */
+.queue-number-card{display:flex;flex-direction:column;gap:7px;margin:22px 0;padding:25px 28px;background:var(--charcoal);color:#fff;border-left:4px solid var(--red);max-width:430px}
+.queue-number-card span{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#c2c7c9;font-weight:700}
+.queue-number-card strong{font:800 clamp(38px,6vw,54px)/1 Manrope,Arial,sans-serif;letter-spacing:-2px}
+.queue-number-card p{margin:5px 0 0;color:#c2c7c9;font-size:12px;max-width:360px}
+.admin-register-card{display:flex;justify-content:space-between;align-items:center;gap:30px;margin:0 0 18px;padding:24px 26px;background:#fff;border:1px solid #d9dede;border-top:3px solid var(--red)}
+.admin-register-card h2{font:700 24px/1.15 Manrope,Arial,sans-serif;letter-spacing:-.8px;margin:7px 0}
+.admin-register-card p{margin:0;color:#656c70;font-size:13px;max-width:520px}
+.admin-register-total{min-width:180px;padding-left:24px;border-left:1px solid #e0e2e2}
+.admin-register-total span,.admin-register-total small{display:block;color:#656c70;font-size:11px}
+.admin-register-total strong{display:block;font:800 34px/1.1 Manrope,Arial,sans-serif;margin:4px 0}
+.admin-grid-compact{grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 18px}
+.admin-register-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:20px 0}
+.admin-search{display:flex;gap:8px;align-items:center;flex:1;max-width:720px}
+.admin-search input{min-width:0;flex:1;height:40px;padding:0 12px;border:1px solid #c5cbcd;background:#fff}
+.admin-pager{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:16px 2px;color:#62696d;font-size:12px}
+.admin-pager>div{display:flex;gap:8px}
+@media(max-width:680px){.queue-number-card{padding:22px;margin:18px 0}.admin-register-card{display:block;padding:20px}.admin-register-total{margin-top:18px;padding:15px 0 0;border-left:0;border-top:1px solid #e0e2e2}.admin-grid-compact{grid-template-columns:1fr 1fr}.admin-register-toolbar{align-items:stretch;flex-direction:column}.admin-search{flex-wrap:wrap;max-width:none}.admin-search input{flex-basis:100%;width:100%}.admin-search .button{flex:1}.admin-pager{align-items:flex-start;flex-direction:column}}
