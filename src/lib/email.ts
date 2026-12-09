@@ -98,7 +98,7 @@ function registrationCard(details: RegistrationCardDetails, verified = false) {
             </tr>
             <tr>
               <td width="50%" valign="top" style="padding:15px 12px 0 0">
-                <p style="margin:0 0 7px;color:#8F989D;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:1.2;font-weight:700;letter-spacing:1.5px">DATE REGISTERED</p>
+                <p style="margin:0 0 7px;color:#8F989D;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:1.2;font-weight:700;letter-spacing:1.5px">WAITLIST JOINED</p>
                 <p style="margin:0;color:#F3F4F4;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.4;font-weight:700">${date}</p>
               </td>
               <td width="50%" valign="top" style="padding:15px 0 0 12px">
