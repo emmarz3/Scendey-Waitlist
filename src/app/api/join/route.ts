@@ -52,7 +52,7 @@ export async function POST(request: Request) {
     if (!delivery.sent && process.env.NODE_ENV !== "production") response.previewVerificationUrl = link;
     return NextResponse.json(response, { status: 201 });
   } catch (error) {
-    if (error && typeof error === "object" && "code" in error && error.code === "P2002") return NextResponse.json({ ok: true, existing: true, delivered: false, message: "That email is already registered. If you need help, contact us." });
+    if (error && typeof error === "object" && "code" in error && error.code === "P2002") { const duplicate = await db.waitlistEntry.findUnique({ where: { email: data.email }, select: { queueNumber: true } }); return NextResponse.json({ ok: true, existing: true, delivered: false, queueNumber: duplicate?.queueNumber, message: "That email is already registered. If you need help, contact us." }); }
     console.error("[SCENDEY] Waitlist signup failed:", error);
     return NextResponse.json({ error: "Signup is temporarily unavailable. Please try again shortly." }, { status: 503 });
   }
