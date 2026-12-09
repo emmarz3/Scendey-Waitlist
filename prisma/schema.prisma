@@ -9,6 +9,7 @@ datasource db {
 
 model WaitlistEntry {
   id              String       @id @default(cuid())
+  queueNumber     Int          @unique
   role            String
   email           String       @unique
   name            String?
@@ -44,6 +45,12 @@ model WaitlistEntry {
   @@index([role, status, createdAt])
   @@index([source, createdAt])
   @@index([invitationCode, createdAt])
+}
+
+model WaitlistSequence {
+  id         Int      @id @default(1)
+  lastNumber Int      @default(0)
+  updatedAt  DateTime @updatedAt
 }
 
 model WaitlistStatusEvent {
