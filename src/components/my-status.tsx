@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { SiteShell } from "@/components/chrome";
 
-type Status = { role: string; status: string; invitationSent: boolean; confirmedReferrals: number; emailOptIn: boolean; preferenceToken: string; referralUrl: string | null };
+type Status = { role: string; status: string; queueNumber: number; invitationSent: boolean; confirmedReferrals: number; emailOptIn: boolean; preferenceToken: string; referralUrl: string | null };
 
 export function MyStatusClient() {
   const params = useSearchParams();
