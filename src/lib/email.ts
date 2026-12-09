@@ -18,7 +18,7 @@ function registrationNumber(value: number) {
 }
 
 function registrationDate(value: Date | string) {
-  const date = new Date(value);
+  const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return "Date unavailable";
   return new Intl.DateTimeFormat("en-NG", {
     day: "2-digit",
